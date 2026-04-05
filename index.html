@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rolando | Football Legend</title>
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* NAV */
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    background: black;
+    color: gold;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li {
+    margin-left: 20px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: gold;
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    background: linear-gradient(135deg, black, #111, gold);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+}
+
+.hero h2 {
+    font-size: 50px;
+    text-shadow: 0 0 20px gold;
+}
+
+.hero button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: gold;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.hero button:hover {
+    background: white;
+}
+
+/* ABOUT */
+.about {
+    padding: 60px;
+    text-align: center;
+    background: #111;
+    color: white;
+}
+
+/* STATS */
+.stats {
+    padding: 60px;
+    background: black;
+    color: gold;
+    text-align: center;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.card {
+    padding: 20px;
+    background: #111;
+    border-radius: 15px;
+    box-shadow: 0 0 20px gold;
+}
+
+/* AI */
+.ai-section {
+    padding: 60px;
+    background: #111;
+    color: white;
+    text-align: center;
+}
+
+.chat-box {
+    height: 200px;
+    overflow-y: auto;
+    background: black;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+}
+
+input {
+    padding: 10px;
+    width: 60%;
+}
+
+button {
+    padding: 10px;
+    background: gold;
+    border: none;
+    cursor: pointer;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: black;
+    color: gold;
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <h1>⚽ ROLANDO</h1>
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#stats">Stats</a></li>
+        <li><a href="#ai">AI</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-content">
+        <h2>THE LEGENDARY ROLANDO</h2>
+        <p>Speed ⚡ Skill 🎯 Power 💥</p>
+        <button onclick="scrollToSection()">Discover More</button>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+    <h2>About Rolando</h2>
+    <p>
+        Rolando is not just a football player — he is a phenomenon.
+        With unmatched talent, incredible discipline, and passion,
+        he dominates every match he plays.
+    </p>
+</section>
+
+<!-- STATS -->
+<section id="stats" class="stats">
+    <h2>Career Highlights</h2>
+    <div class="cards">
+        <div class="card">
+            <h3>150+</h3>
+            <p>Goals</p>
+        </div>
+        <div class="card">
+            <h3>100+</h3>
+            <p>Matches</p>
+        </div>
+        <div class="card">
+            <h3>50+</h3>
+            <p>Trophies</p>
+        </div>
+    </div>
+</section>
+
+<!-- AI SECTION -->
+<section id="ai" class="ai-section">
+    <h2>🤖 Talk to Rolando AI</h2>
+    <div class="chat-box" id="chatBox"></div>
+    <input type="text" id="userInput" placeholder="Ask about Rolando...">
+    <button onclick="sendMessage()">Send</button>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>✨ Surprise for Rolando: You are a true legend of football! ✨</p>
+</footer>
+
+<script>
+    function scrollToSection() {
+    document.getElementById("about").scrollIntoView({ behavior: "smooth" });
+}
+
+function sendMessage() {
+    let input = document.getElementById("userInput").value;
+    let chatBox = document.getElementById("chatBox");
+
+    if (input === "") return;
+
+    let userMsg = `<p><strong>You:</strong> ${input}</p>`;
+    chatBox.innerHTML += userMsg;
+
+    let response = getAIResponse(input);
+    let botMsg = `<p><strong>Rolando AI:</strong> ${response}</p>`;
+
+    setTimeout(() => {
+        chatBox.innerHTML += botMsg;
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }, 500);
+
+    document.getElementById("userInput").value = "";
+}
+
+function getAIResponse(input) {
+    input = input.toLowerCase();
+
+    if (input.includes("goals")) return "Rolando has scored over 150 incredible goals!";
+    if (input.includes("who")) return "Rolando is a legendary football icon!";
+    if (input.includes("best")) return "Yes, Rolando is one of the greatest players ever!";
+    
+    return "Rolando keeps surprising the world with his talent ⚽🔥";
+}
+</script>
+</body>
+</html>
